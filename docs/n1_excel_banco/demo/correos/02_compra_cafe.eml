@@ -1,0 +1,12 @@
+From: notificaciones@bancodemo.cl
+To: usuario@ejemplo.cl
+Subject: Comprobante de compra con Tarjeta de Credito
+Date: Wed, 09 Dec 2026 09:15:03 -0300
+Content-Type: text/plain; charset=utf-8
+
+Estimado cliente,
+Te informamos que se ha realizado una compra con tu Tarjeta de Credito terminada en 7710:
+Monto: $4.500
+Comercio: CAFE STARBUCKS PROVIDENCIA
+Fecha: 09/12/2026 09:14
+Codigo de autorizacion: AUTH-901887
