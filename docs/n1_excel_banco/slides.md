@@ -34,16 +34,36 @@ Sin pagar suscripciones, sin conectar APIs bancarias y sin dar tus claves
   <div>
     <h3>Lo que vamos a lograr</h3>
     <ul>
-      <li>Leer archivos <code>.eml</code> en local con Python.</li>
+      <li>Clasificar avisos con <strong>Filtros y Labels de Gmail</strong>.</li>
       <li>Extraer fecha, comercio, monto y autorización.</li>
-      <li>Generar una planilla limpia en segundos.</li>
+      <li>Llenar <strong>Google Sheets</strong> automáticamente cada 15 min.</li>
     </ul>
   </div>
 </div>
 
 ---
 
-# 02 / PRIVACIDAD PRIMERO
+# 02 / MÁQUINA DE ESTADOS EN GMAIL
+## Los labels controlan qué falta, qué está listo y qué revisar
+
+<div class="grid grid-cols-3 gap-6 pt-6 text-left">
+  <div>
+    <h3>1. Por-Procesar</h3>
+    <p>El filtro de Gmail etiqueta cada aviso bancario nuevo apenas llega.</p>
+  </div>
+  <div>
+    <h3>2. Procesados</h3>
+    <p>Apps Script lo registra en Sheets, quita <code>Por-Procesar</code> y marca <code>Procesados</code>.</p>
+  </div>
+  <div>
+    <h3>3. Revision-Manual</h3>
+    <p>Si el banco cambia el formato, se aísla sin romper tu planilla.</p>
+  </div>
+</div>
+
+---
+
+# 03 / PRIVACIDAD PRIMERO
 ## No necesitas darle tu clave del banco a ninguna app
 
 <div class="grid grid-cols-3 gap-6 pt-6 text-left">
@@ -56,15 +76,15 @@ Sin pagar suscripciones, sin conectar APIs bancarias y sin dar tus claves
     <p>El script nunca entra a tu portal ni tiene permisos de transferencia.</p>
   </div>
   <div>
-    <h3>3. 100 % local</h3>
-    <p>Todo corre en tu PC con Python estándar, sin subir cartolas a terceros.</p>
+    <h3>3. Dentro de tu cuenta</h3>
+    <p>Todo corre en tu propio Google Workspace / Gmail con permisos auditables.</p>
   </div>
 </div>
 
 ---
 
-# 03 / ANATOMÍA DEL CORREO
-## Cuatro campos bastan para controlar el mes
+# 04 / ANATOMÍA DEL CORREO Y DEDUPLICACIÓN
+## Cuatro campos bastan para controlar el mes sin duplicados
 
 ```text
 Monto: $34.890
@@ -74,23 +94,7 @@ Codigo de autorizacion: AUTH-901244
 ```
 
 <div class="pt-4 text-left">
-  Con esos 4 datos construimos una huella única (<code>SHA-256</code>) para identificar cada movimiento sin ambigüedad.
-</div>
-
----
-
-# 04 / DEFENSA CONTRA DUPLICADOS
-## Un correo reenviado no puede duplicar tu gasto
-
-<div class="grid grid-cols-2 gap-8 pt-6 text-left">
-  <div>
-    <h3>Sin control</h3>
-    <p>Si reenvías un aviso o ejecutas el script dos veces, el total del mes queda inflado.</p>
-  </div>
-  <div>
-    <h3>Con huella SHA-256</h3>
-    <p><code>hash(autorizacion | fecha | monto)</code> bloquea automáticamente cualquier fila repetida.</p>
-  </div>
+  Con esos 4 datos construimos una huella única (<code>SHA-256</code>) y movemos la etiqueta en Gmail para que un correo reenviado jamás duplique el gasto.
 </div>
 
 ---
@@ -105,19 +109,19 @@ Codigo de autorizacion: AUTH-901244
   </div>
   <div>
     <h3>Cola de revisión</h3>
-    <p>Todo correo no reconocido se deriva a <code>revision_manual.csv</code> con su motivo exacto.</p>
+    <p>El hilo pasa a <code>Auto-Banco/Revision-Manual</code> y se registra en la pestaña <code>Revision</code>.</p>
   </div>
 </div>
 
 ---
 
 # 06 / RESULTADO Y SIGUIENTE PASO
-## De correos sueltos a control financiero reproducible
+## De correos sueltos a control financiero automático
 
-- **Salida 1:** `gastos_ordenados.csv` listo para abrir en LibreOffice Calc o Excel.
-- **Salida 2:** `revision_manual.csv` para auditar excepciones sin romper el total.
+- **Salida 1:** Pestaña `Gastos` en Google Sheets actualizada cada 15 minutos.
+- **Salida 2:** Etiquetas limpias en Gmail (`Por-Procesar` → `Procesados`).
 - **Próximo episodio (N2):** Cómo cruzar esta tabla contra tu cartola bancaria para detectar cobros pendientes o diferencias.
 
 <div class="pt-6 text-sm opacity-80">
-  Código y datos de prueba en el repositorio · Automatizaciones a medida en NERQIA SpA
+  Código completo en el repositorio · Automatizaciones a medida en NERQIA SpA
 </div>

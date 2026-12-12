@@ -1,6 +1,6 @@
 # lab-automatizacion-local
 
-Repositorio público de presentaciones, guiones y demos ejecutables en Python para los directos técnicos de **@bodegafresh_dev** y **NERQIA SpA**.
+Scripts, presentaciones y demos reproducibles en **Google Apps Script**, **Python** e **IA local** para automatizar finanzas personales, documentos y tareas diarias sin pagar suscripciones ni subir datos a la nube. Material de los directos de **@bodegafresh_dev** y **NERQIA SpA**.
 
 ## Estructura del repositorio
 
@@ -8,11 +8,15 @@ Repositorio público de presentaciones, guiones y demos ejecutables en Python pa
 lab-automatizacion-local/
 ├── README.md
 └── docs/
+    ├── ROADMAP_PRESENTACIONES.md
     └── n1_excel_banco/
         ├── README.md
         ├── slides.md
         ├── GUIA_DIRECTO.md
-        └── demo/
+        ├── GUION_DETALLADO_N1.md
+        ├── apps_script/
+        │   └── Code.gs
+        └── demo_python/
             ├── procesar_gastos.py
             └── correos/
                 ├── 01_compra_supermercado.eml
@@ -22,9 +26,9 @@ lab-automatizacion-local/
                 └── 05_formato_nuevo_banco.eml
 ```
 
-## Cómo exportar la presentación (`slides.md`) con Slidev
+## Cómo visualizar la presentación (`slides.md`) con Slidev
 
 ```bash
 cd docs/n1_excel_banco
-npx @slidev/cli slides.md
+npx @slidev/cli slides.md --open
 ```
