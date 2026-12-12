@@ -1,104 +1,95 @@
-# Guion Detallado — Directo N1: Automatización de Gastos Bancarios con Gmail, Labels y Apps Script
+# Guion Detallado — Directo N1 (Optimizado para Clips Autónomos)
 
-**Duración objetivo:** 60–75 minutos  
-**Stack de la demo:** Gmail (Filtros + Etiquetas) + Google Apps Script + Google Sheets  
-**Cuenta de demostración:** Usar cuenta Gmail de pruebas con correos ficticios para proteger datos reales.
-
----
-
-## Preparación Previa (5 minutos antes de prender OBS)
-
-1. Abrir **Gmail de pruebas** con zoom al `125%`.
-2. Tener listos 4 correos de prueba en la bandeja (3 con formato estándar y 1 con formato distinto).
-3. Abrir una hoja de **Google Sheets** vacía llamada `Control_Gastos_Auto` con zoom al `125%`.
-4. Abrir **Extensiones → Apps Script** en otra pestaña con letra grande (`Ctrl + +`).
+**Cuenta:** `@bodegafresh_dev` · **Empresa:** NERQIA SpA  
+**Regla de grabación:** Cada bloque empieza con el **problema cotidiano**, muestra el **resultado visible en los primeros segundos** y recién después explica la ingeniería (Gmail Filters, Labels y Apps Script).
 
 ---
 
-## Bloque 1 (Min 00:00 – 08:00): Gancho Visual + Demostración del Resultado
+## Preparación de Pantalla (Antes de darle a Grabar)
 
-* **En pantalla:** Pantalla dividida o alternando entre Gmail (correo con etiqueta `Auto-Banco/Por-Procesar`) y Google Sheets vacío.
-* **Pausa de 1,5 s mirando al lente.**
+1. **Ventana izquierda:** Gmail de pruebas con zoom al `135 %`, mostrando solo los correos ficticios de prueba.
+2. **Ventana derecha:** Google Sheets (`Control_Gastos_Auto`) con zoom al `135 %` y **solo 4 columnas visibles** en pantalla: `Fecha`, `Comercio`, `Monto_CLP`, `Autorizacion` (las columnas técnicas como `ID_Unico` déjalas más a la derecha o ocultas para que en celular se lea gigante).
+3. **Webcam OBS:** Fija en la esquina superior derecha o inferior izquierda, lejos de las filas 2–8 de Google Sheets y lejos del botón de ejecución.
+4. **Regla de oro de audio/corte:** Antes de cada apertura haz **1,5 segundos de silencio** mirando al lente. Al terminar la frase de cierre haz otros **1,5 segundos de silencio** antes de mover el mouse o cambiar de escena.
+
+---
+
+## PARTE 1 · El correo crea una fila (Min 00:00 – 12:00)
+
+* **Propósito del clip:** Abrir conversación en comentarios.
+* **Escena:** Cámara a rostro -> cambio rápido a pantalla dividida (Gmail izquierda / Sheets derecha).
 * **Apertura exacta (0–3 s):**
-  > *«¿Sigues anotando tus gastos del banco a mano en Excel? Mira cómo esta planilla se llena sola apenas llega el correo.»*
-* **Desarrollo:**
-  - Mostrar el correo marcado con `Auto-Banco/Por-Procesar`.
-  - Presionar **Ejecutar** en Apps Script.
-  - Volver a Google Sheets: mostrar la fila recién creada con fecha, comercio, monto y código de autorización.
-  - Volver a Gmail: mostrar que el correo **ya no tiene** `Por-Procesar` y ahora tiene `Auto-Banco/Procesados`.
-* **Cierre verbal (últimos 3 s):**
-  > *«Si quieres armar este flujo desde cero sin pagar suscripciones ni dar tus claves del banco, sígueme que te muestro cada parte.»*
+  > *«Si cada compra te llega por correo, ¿por qué sigues copiándola a Excel? Mira lo que pasa cuando llega esta compra de prueba.»*
+* **Acción visual (Segundos 3–12, comprensible incluso sin audio):**
+  - Señala con el cursor el correo ficticio en Gmail (`SUPERMERCADO JUMBO NUNOA · $34.890`) con la etiqueta `Auto-Banco/Por-Procesar`.
+  - Ejecuta el flujo y apunta con el cursor a la fila 2 de Google Sheets en el instante en que aparece sola.
+  - Señala cómo la etiqueta en Gmail cambia sola de `Por-Procesar` a `Procesados`.
+* **Explicación técnica (Min 03:00 – 12:00):**
+  - Ahora sí explica cómo creaste la etiqueta `Auto-Banco/Por-Procesar` y el filtro en Gmail para que el script nunca toque tus correos personales.
+* **Cierre verbal (Últimos 3 s — Mira a cámara):**
+  > *«La fila apareció sola apenas llegó el aviso. ¿Qué correo te gustaría dejar de copiar a mano?»*
 * **Pausa de 1,5 s.**
 
 ---
 
-## Bloque 2 (Min 08:00 – 22:00): Arquitectura de Labels y Filtros en Gmail
+## PARTE 2 · Un reenvío no duplica el gasto (Min 12:00 – 25:00)
 
-* **En pantalla:** Configuración de Gmail → Etiquetas y Filtros.
-* **Pausa de 1,5 s.**
+* **Propósito del clip:** Ganar seguidores prometiendo la Parte 3.
+* **Reinicio de contexto (NUNCA digas "como vimos antes"):**
 * **Apertura exacta (0–3 s):**
-  > *«El error número uno al automatizar Gmail es intentar leer toda tu bandeja. El secreto está en usar etiquetas como máquina de estados.»*
-* **Paso a paso en vivo:**
-  1. Crear etiqueta padre `Auto-Banco`.
-  2. Crear subetiquetas:
-     - `Auto-Banco/Por-Procesar` (cola de entrada).
-     - `Auto-Banco/Procesados` (ya registrados en Sheets).
-     - `Auto-Banco/Revision-Manual` (correos que cambiaron de formato).
-  3. Crear el **Filtro de Gmail**:
-     - Hacer clic en los controles de búsqueda avanzada de Gmail.
-     - Filtrar por remitente (`notificaciones@bancodemo.cl`) o palabras clave (`Comprobante de compra`).
-     - Hacer clic en **Crear filtro** → marcar **Aplicar la etiqueta:** `Auto-Banco/Por-Procesar` y **Aplicar también el filtro a las conversaciones que cumplen los criterios**.
-* **Cierre verbal (últimos 3 s):**
-  > *«Comenta BANCO si tú también tienes cientos de avisos de compra acumulados sin revisar en tu correo.»*
+  > *«Si reenvío este correo del banco, el gasto podría quedar registrado dos veces. ¿Crees que lo va a duplicar? Probemos qué pasa.»*
+* **Acción visual (Prueba que puede fallar):**
+  - Toma el correo reenviado (`Fwd: Comprobante de compra · $34.890`), ponle `Auto-Banco/Por-Procesar` y ejecuta.
+  - Señala con el cursor la fila en Google Sheets: **sigue habiendo una sola fila** y en consola aparece `[OMITIDO DUPLICADO]`.
+* **Explicación técnica:**
+  - Muestra en el código (con letra gigante) cómo se genera la huella `SHA-256` combinando `autorizacion + fecha + monto`.
+* **Cierre verbal (Últimos 3 s — Mira a cámara):**
+  > *«Reenvié el correo y sigue habiendo una sola fila. El flujo reconoció que era el mismo movimiento. Sígueme si quieres ver cómo envío una alerta a Telegram cuando llega un cargo.»*
 * **Pausa de 1,5 s.**
 
 ---
 
-## Bloque 3 (Min 22:00 – 40:00): Cómo Funciona el Script (`apps_script/Code.gs`)
+## PARTE 3 · Una alerta llega a Telegram (Min 25:00 – 38:00)
 
-* **En pantalla:** Editor de Google Apps Script (`Code.gs`).
-* **Pausa de 1,5 s.**
+* **Propósito del clip:** Ganar seguidores prometiendo la Parte 4.
 * **Apertura exacta (0–3 s):**
-  > *«Así es como veinte líneas de código leen solo los correos pendientes, sacan el monto y cambian la etiqueta en Gmail.»*
-* **Explicación por bloques del código:**
-  1. `GmailApp.getUserLabelByName('Auto-Banco/Por-Procesar').getThreads()`: obtiene únicamente los hilos pendientes (rápido y sin consumir cuota innecesaria).
-  2. Extracción con expresiones regulares (`Monto`, `Comercio`, `Fecha`, `Codigo de autorizacion`).
-  3. Cálculo de huella única `SHA-256` (`Utilities.computeDigest`) para evitar filas repetidas.
-  4. Cambio de estado atómico en Gmail:
-     ```javascript
-     thread.removeLabel(labelPendiente);
-     thread.addLabel(labelProcesado);
-     ```
-* **Cierre verbal (últimos 3 s):**
-  > *«¿Qué banco usas tú? Déjalo en los comentarios para mostrarte cómo adaptar la búsqueda de texto.»*
+  > *«De nada sirve anotar gastos si te enteras a fin de mes. Mira cómo mi propio sistema me avisa por Telegram apenas entra un cargo.»*
+* **Acción visual:**
+  - Procesa un cargo nuevo (`CAFE STARBUCKS PROVIDENCIA · $4.500`).
+  - Muestra la fila nueva en Sheets y la notificación llegando al instante en Telegram con el monto del gasto y el total acumulado del mes.
+* **Explicación técnica:**
+  - Muestra la función `enviarAlertaTelegram_()` en `Code.gs` (solo 10 líneas con `UrlFetchApp.fetch` usando `PropertiesService` para no exponer el token en pantalla).
+* **Cierre verbal (Últimos 3 s — Mira a cámara):**
+  > *«Así te enteras al segundo de cada movimiento sin entrar al banco. Sígueme, en el próximo video probamos qué pasa cuando el banco cambia el formato.»*
 * **Pausa de 1,5 s.**
 
 ---
 
-## Bloque 4 (Min 40:00 – 55:00): Prueba de Fuego (Duplicados y Formatos Nuevos)
+## PARTE 4 · El formato cambia y el flujo lo detecta (Min 38:00 – 52:00)
 
-* **En pantalla:** Gmail + Google Sheets (pestañas `Gastos` y `Revision`).
-* **Pausa de 1,5 s.**
+* **Propósito del clip:** Ganar seguidores prometiendo la Parte 5.
 * **Apertura exacta (0–3 s):**
-  > *«¿Qué pasa si te reenvían un correo o mañana tu banco cambia el texto del aviso? Así evitas que tu planilla se rompa.»*
-* **Demostración en vivo:**
-  1. Reenviar un aviso ya procesado y volverle a poner `Por-Procesar` → ejecutar script → mostrar en el registro de ejecución `[OMITIDO DUPLICADO]` y que Google Sheets **no** agrega una fila repetida.
-  2. Probar un correo con texto diferente (`05_formato_nuevo_banco`) → ejecutar script → mostrar que pasa a `Auto-Banco/Revision-Manual` y aparece en la pestaña `Revision` sin ensuciar el total del mes.
-* **Cierre verbal (últimos 3 s):**
-  > *«En el siguiente directo vamos a cruzar esta planilla contra la cartola del banco. Sígueme para no perdértelo.»*
+  > *«¿Qué pasa si mañana tu banco cambia el texto del correo? Probemos este aviso con formato distinto a ver si rompe la planilla.»*
+* **Acción visual (Prueba de fallo controlado):**
+  - Procesa el correo con formato nuevo (`FARMACIA AHUMADA · CLP 19.500`).
+  - Muestra que la hoja `Gastos` **no** se ensucia con datos incompletos, mientras el correo pasa automáticamente a la etiqueta `Auto-Banco/Revision-Manual` y queda registrado en la pestaña `Revision`.
+* **Explicación técnica:**
+  - Explica la regla de ingeniería: ante ambigüedad, aislar para revisión humana antes que corromper el balance.
+* **Cierre verbal (Últimos 3 s — Mira a cámara):**
+  > *«El flujo detectó el cambio de formato y lo separó sin dañar los números. Sígueme para ver cómo queda el cierre del mes listo para revisar.»*
 * **Pausa de 1,5 s.**
 
 ---
 
-## Bloque 5 (Min 55:00 – 68:00): Automatización Total (Trigger) y Cierre Comercial
+## PARTE 5 · El cierre del mes queda listo para revisar (Min 52:00 – 65:00)
 
-* **En pantalla:** Panel de **Activadores (Triggers)** en Apps Script.
-* **Pausa de 1,5 s.**
+* **Propósito del clip:** Atraer clientes B2B/pymes para **NERQIA SpA**.
 * **Apertura exacta (0–3 s):**
-  > *«Con este activador tu planilla trabaja sola cada quince minutos aunque apagues tu computador.»*
-* **Demostración y cierre:**
-  - Ir al reloj izquierdo (**Activadores**) → **Añadir activador** → `procesarCorreosBancarios` → **Según tiempo** → **Temporizador por minutos** → **Cada 15 minutos**.
-  - Explicar cómo este mismo patrón (Filtros + Labels + Automatización) resuelve recepción de facturas, órdenes de compra y avisos en empresas reales a través de **NERQIA SpA**.
-* **Cierre verbal (últimos 3 s):**
-  > *«Si quieres automatizar las planillas o correos de tu negocio sin pagar licencias caras, revisa el enlace de mi perfil.»*
+  > *«Así pasamos de correos sueltos a tener el cierre del mes ordenado, sin duplicados y listo para revisar sin tocar una celda a mano.»*
+* **Acción visual:**
+  - Muestra el resumen final en Google Sheets con el total del mes calculado automáticamente, la cola `Revision` auditada y el activador (Trigger) programado cada 15 minutos.
+* **Puente comercial natural:**
+  - Explica cómo este mismo patrón (Gmail + Filtros + Labels + Sheets + Alertas) se adapta a órdenes de compra, facturas y cobranzas en pequeñas empresas.
+* **Cierre verbal (Últimos 3 s — Mira a cámara):**
+  > *«Si en tu pyme alguien pasa correos a planillas cada semana, cuéntame qué proceso es.»*
 * **Pausa de 1,5 s.**

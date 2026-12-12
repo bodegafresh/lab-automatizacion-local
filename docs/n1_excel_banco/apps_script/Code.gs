@@ -1,13 +1,18 @@
 /**
- * N1 · Automatización de gastos bancarios desde Gmail hacia Google Sheets
+ * N1 · Automatización de gastos bancarios desde Gmail hacia Google Sheets (+ Alerta Telegram opcional)
  * Autor: Marco Cerda (@bodegafresh_dev) · NERQIA SpA
  *
- * Requisitos en Gmail:
+ * Preparación en Gmail:
  * 1. Crear etiquetas:
  *    - Auto-Banco/Por-Procesar
  *    - Auto-Banco/Procesados
  *    - Auto-Banco/Revision-Manual
- * 2. Crear un filtro en Gmail que asigne "Auto-Banco/Por-Procesar" a los avisos bancarios.
+ * 2. Crear filtro en Gmail que asigne "Auto-Banco/Por-Procesar" a los avisos bancarios.
+ *
+ * Opcional para Telegram (sin exponer credenciales en el código):
+ * En Apps Script -> Configuración del proyecto -> Propiedades de secuencia de comandos:
+ *   - TELEGRAM_BOT_TOKEN
+ *   - TELEGRAM_CHAT_ID
  */
 
 const CONFIG = {
@@ -25,14 +30,15 @@ function procesarCorreosBancarios() {
   const labelRevision = obtenerOCrearEtiqueta_(CONFIG.LABEL_REVISION);
 
   const ss = SpreadsheetApp.getActiveSpreadsheet();
+  // Columnas principales primero para lectura clara en pantallas móviles
   const hojaGastos = prepararHoja_(ss, CONFIG.HOJA_GASTOS, [
-    'ID_Unico', 'Fecha_Compra', 'Comercio', 'Monto_CLP', 'Autorizacion', 'Asunto', 'Fecha_Registro'
+    'Fecha_Compra', 'Comercio', 'Monto_CLP', 'Estado', 'Autorizacion', 'ID_Unico', 'Asunto'
   ]);
   const hojaRevision = prepararHoja_(ss, CONFIG.HOJA_REVISION, [
     'Fecha_Revision', 'Asunto', 'Remitente', 'Motivo'
   ]);
 
-  const idsExistentes = cargarIdsExistentes_(hojaGastos);
+  const idsExistentes = cargarIdsExistentes_(hojaGastos, 6);
   const threads = labelPendiente.getThreads(0, CONFIG.MAX_HILOS_POR_EJECUCION);
 
   let agregados = 0;
@@ -66,16 +72,19 @@ function procesarCorreosBancarios() {
 
       idsExistentes.add(idUnico);
       hojaGastos.appendRow([
-        idUnico,
         datos.fecha,
         datos.comercio,
         datos.monto,
+        'OK',
         datos.autorizacion,
-        asunto,
-        new Date()
+        idUnico,
+        asunto
       ]);
       agregados++;
       Logger.log(`[AGREGADO] ${datos.fecha} | ${datos.comercio} | $${datos.monto}`);
+
+      const totalMes = calcularTotalMes_(hojaGastos, 3);
+      enviarAlertaTelegram_(datos, totalMes);
     });
 
     // Actualizar máquina de estados en Gmail
@@ -108,6 +117,34 @@ function extraerDatosCorreo_(cuerpo) {
   };
 }
 
+function enviarAlertaTelegram_(datos, totalMes) {
+  const props = PropertiesService.getScriptProperties();
+  const token = props.getProperty('TELEGRAM_BOT_TOKEN');
+  const chatId = props.getProperty('TELEGRAM_CHAT_ID');
+  if (!token || !chatId) return;
+
+  const texto = [
+    `Nuevo gasto registrado`,
+    `Comercio: ${datos.comercio}`,
+    `Monto: $${datos.monto.toLocaleString('es-CL')}`,
+    `Total acumulado: $${totalMes.toLocaleString('es-CL')}`
+  ].join('\n');
+
+  UrlFetchApp.fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: 'post',
+    contentType: 'application/json',
+    payload: JSON.stringify({ chat_id: chatId, text: texto }),
+    muteHttpExceptions: true
+  });
+}
+
+function calcularTotalMes_(hoja, colMonto) {
+  const ultimaFila = hoja.getLastRow();
+  if (ultimaFila < 2) return 0;
+  const valores = hoja.getRange(2, colMonto, ultimaFila - 1, 1).getValues();
+  return valores.reduce((acc, fila) => acc + (Number(fila[0]) || 0), 0);
+}
+
 function generarHashCorto_(texto) {
   const digest = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, texto, Utilities.Charset.UTF_8);
   return digest
@@ -130,12 +167,12 @@ function prepararHoja_(ss, nombre, encabezados) {
   return hoja;
 }
 
-function cargarIdsExistentes_(hoja) {
+function cargarIdsExistentes_(hoja, colId) {
   const ids = new Set();
   const ultimaFila = hoja.getLastRow();
   if (ultimaFila < 2) return ids;
 
-  const valores = hoja.getRange(2, 1, ultimaFila - 1, 1).getValues();
+  const valores = hoja.getRange(2, colId, ultimaFila - 1, 1).getValues();
   valores.forEach(fila => {
     if (fila[0]) ids.add(String(fila[0]).trim());
   });

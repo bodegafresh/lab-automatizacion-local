@@ -11,117 +11,71 @@ mdc: true
 
 # Tu Excel se llena solo cuando llega el correo del banco
 
-Sin pagar suscripciones, sin conectar APIs bancarias y sin dar tus claves
+Sin copiar filas a mano · Sin pagar apps · Sin dar tus claves
 
-<div class="pt-6 text-sm opacity-75">
-  Marco Cerda · @bodegafresh_dev · NERQIA SpA
+<div class="pt-6 text-base opacity-80">
+  @bodegafresh_dev · NERQIA SpA
 </div>
 
 ---
 
-# 01 / EL PROBLEMA DIARIO
-## Tus gastos ya están ordenados, pero mueren en tu correo
+# PARTE 1 · EL PROBLEMA DIARIO
+## ¿Sigues pasando tus compras del correo a Excel una por una?
 
-<div class="grid grid-cols-2 gap-8 pt-6 text-left">
-  <div>
-    <h3>Lo que pasa hoy</h3>
-    <ul>
-      <li>Llega un aviso por cada compra con tarjeta.</li>
-      <li>Quedan mezclados con publicidad y otros correos.</li>
-      <li>A fin de mes nadie quiere pasar 80 filas a mano.</li>
-    </ul>
-  </div>
-  <div>
-    <h3>Lo que vamos a lograr</h3>
-    <ul>
-      <li>Clasificar avisos con <strong>Filtros y Labels de Gmail</strong>.</li>
-      <li>Extraer fecha, comercio, monto y autorización.</li>
-      <li>Llenar <strong>Google Sheets</strong> automáticamente cada 15 min.</li>
-    </ul>
-  </div>
+<div class="pt-6 text-left text-xl space-y-4">
+  <p>1. Llega un correo del banco por cada compra.</p>
+  <p>2. A fin de mes nadie quiere pasar 80 filas a mano.</p>
+  <p><strong>Hoy lo resolvemos en vivo:</strong> llega el correo y la fila aparece sola.</p>
 </div>
 
 ---
 
-# 02 / MÁQUINA DE ESTADOS EN GMAIL
-## Los labels controlan qué falta, qué está listo y qué revisar
+# PARTE 2 · SIN GASTOS DUPLICADOS
+## ¿Qué pasa si reenvías el mismo correo del banco?
 
-<div class="grid grid-cols-3 gap-6 pt-6 text-left">
-  <div>
-    <h3>1. Por-Procesar</h3>
-    <p>El filtro de Gmail etiqueta cada aviso bancario nuevo apenas llega.</p>
-  </div>
-  <div>
-    <h3>2. Procesados</h3>
-    <p>Apps Script lo registra en Sheets, quita <code>Por-Procesar</code> y marca <code>Procesados</code>.</p>
-  </div>
-  <div>
-    <h3>3. Revision-Manual</h3>
-    <p>Si el banco cambia el formato, se aísla sin romper tu planilla.</p>
-  </div>
+<div class="pt-6 text-left text-xl space-y-4">
+  <p><strong>Riesgo:</strong> Que el gasto quede anotado dos veces y te descuadre el mes.</p>
+  <p><strong>Solución:</strong> Huella única <code>SHA-256</code> + cambio de etiqueta en Gmail.</p>
+  <p>Si el movimiento ya existe, el sistema lo bloquea.</p>
 </div>
 
 ---
 
-# 03 / PRIVACIDAD PRIMERO
-## No necesitas darle tu clave del banco a ninguna app
+# PARTE 3 · ALERTA AL INSTANTE
+## Tu compra queda en la planilla y te avisa por Telegram
 
-<div class="grid grid-cols-3 gap-6 pt-6 text-left">
-  <div>
-    <h3>1. Fuente pasiva</h3>
-    <p>Usamos solo los correos de notificación que el banco ya te envía.</p>
-  </div>
-  <div>
-    <h3>2. Cero acceso bancario</h3>
-    <p>El script nunca entra a tu portal ni tiene permisos de transferencia.</p>
-  </div>
-  <div>
-    <h3>3. Dentro de tu cuenta</h3>
-    <p>Todo corre en tu propio Google Workspace / Gmail con permisos auditables.</p>
-  </div>
+<div class="pt-6 text-left text-xl space-y-4">
+  <p>Cada cargo nuevo registrado dispara una notificación limpia:</p>
+  <p><code>Comercio · Monto · Total acumulado del mes</code></p>
 </div>
 
 ---
 
-# 04 / ANATOMÍA DEL CORREO Y DEDUPLICACIÓN
-## Cuatro campos bastan para controlar el mes sin duplicados
+# PARTE 4 · CUANDO EL BANCO CAMBIA EL CORREO
+## ¿Qué pasa si mañana cambia el formato del monto?
 
-```text
-Monto: $34.890
-Comercio: SUPERMERCADO JUMBO NUNOA
-Fecha: 08/12/2026 18:41
-Codigo de autorizacion: AUTH-901244
-```
-
-<div class="pt-4 text-left">
-  Con esos 4 datos construimos una huella única (<code>SHA-256</code>) y movemos la etiqueta en Gmail para que un correo reenviado jamás duplique el gasto.
+<div class="pt-6 text-left text-xl space-y-4">
+  <p><strong>Regla de oro:</strong> Nunca adivinar datos ni romper la planilla.</p>
+  <p>El correo pasa a <code>Auto-Banco/Revision-Manual</code> para auditarlo sin dañar el total.</p>
 </div>
 
 ---
 
-# 05 / DEFENSA CONTRA CAMBIOS DE FORMATO
-## Qué pasa cuando el banco cambia el texto del correo
+# PARTE 5 · CIERRE DEL MES LISTO Y ARQUITECTURA
+## Cómo funciona por dentro (Sin dar tus claves del banco)
 
-<div class="grid grid-cols-2 gap-8 pt-6 text-left">
-  <div>
-    <h3>Regla de seguridad</h3>
-    <p>Nunca adivinar un monto ni insertar filas incompletas en el balance.</p>
-  </div>
-  <div>
-    <h3>Cola de revisión</h3>
-    <p>El hilo pasa a <code>Auto-Banco/Revision-Manual</code> y se registra en la pestaña <code>Revision</code>.</p>
-  </div>
+<div class="pt-6 text-left text-xl space-y-4">
+  <p>1. <strong>Filtros + Labels de Gmail</strong> separan solo los avisos de compra.</p>
+  <p>2. <strong>Apps Script</strong> lee, deduplica, avisa y cambia el estado del correo.</p>
+  <p>3. <strong>Google Sheets</strong> deja tu resumen mensual listo para revisar.</p>
 </div>
 
 ---
 
-# 06 / RESULTADO Y SIGUIENTE PASO
-## De correos sueltos a control financiero automático
+# ¿QUÉ PROCESO QUIERES AUTOMATIZAR?
+## De la demo a tu caso real
 
-- **Salida 1:** Pestaña `Gastos` en Google Sheets actualizada cada 15 minutos.
-- **Salida 2:** Etiquetas limpias en Gmail (`Por-Procesar` → `Procesados`).
-- **Próximo episodio (N2):** Cómo cruzar esta tabla contra tu cartola bancaria para detectar cobros pendientes o diferencias.
-
-<div class="pt-6 text-sm opacity-80">
-  Código completo en el repositorio · Automatizaciones a medida en NERQIA SpA
+<div class="pt-6 text-left text-xl space-y-4">
+  <p><strong>¿Qué correo te gustaría dejar de copiar a mano?</strong> Déjalo en los comentarios.</p>
+  <p><strong>¿En tu pyme pasan correos a planillas cada semana?</strong> Escríbeme y armamos tu piloto con <strong>NERQIA SpA</strong>.</p>
 </div>
