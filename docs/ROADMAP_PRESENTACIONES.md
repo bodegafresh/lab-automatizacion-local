@@ -1,17 +1,42 @@
-# Roadmap de Presentaciones Asociadas — Serie Automatización Local
+# Roadmap — Laboratorio de Automatización Local
 
-Plan de episodios conectados para el canal **@bodegafresh_dev** y **NERQIA SpA**, diseñado bajo la regla de **un clip autónomo por bloque** (apertura con problema cotidiano + resultado visible en primeros segundos + cierre verbal limpio).
+## Propósito
 
-## Cadena de Episodios
+Serie educativa de construcción pública e incremental. Cada episodio puede durar 60–120+ minutos; el alcance real depende de lo que se logre probar en vivo. No son demostraciones falsas ni una maratón para terminar seis proyectos. Cada sesión deja un incremento público, una decisión técnica y una nueva pregunta de la audiencia. No se promete monetización ni crecimiento garantizado.
 
-| Episodio | Título Hub (YouTube / Facebook) | Stack Técnico | Gancho Principal (Shorts/TikTok) | Puente Comercial (NERQIA SpA / Producto) |
-| :--- | :--- | :--- | :--- | :--- |
-| **N1 (Hoy)** | Tu Excel se llena solo cuando llega el correo del banco | Gmail Filtros + Labels + Google Apps Script + Sheets + Telegram | *«Si cada compra te llega por correo, ¿por qué sigues copiándola a Excel?»* | Piloto de automatización de correos/planillas para pymes · Plantilla USD 9 |
-| **N2** | ¿Cuadran tus gastos? Cruza tus alertas con la cartola bancaria | Google Sheets / Python + CSV | *«Por qué no te cuadra el mes: cruza alertas vs cartola en 10 segundos.»* | Conciliación financiera ligera para pymes · Plantilla USD 12 |
-| **N3** | Encuentra una boleta de Gmail en segundos y ordénala para fin de mes | Gmail Labels + Apps Script / Drive + Sheets | *«Deja de buscar boletas en tu correo a fin de mes.»* | Gestión documental automática (DTE/boletas) · Guía + Script USD 9–15 |
-| **N4** | Migra tu automatización de Gmail a 100 % local con Python, SQLite y Ollama | Python (`imaplib`) + SQLite + Ollama (`qwen2.5:7b`) | *«Cómo sacar tus finanzas de la nube y correrlas 100 % en tu PC.»* | Implementación local privada on-premise con IA (NERQIA SpA) |
+| Sesión | Pregunta central | Entregable mínimo en vivo | Stack | Aprendizaje | Posible puente profesional |
+|---|---|---|---|---|---|
+| **N1** | ¿Podemos convertir un correo en un gasto sin copiarlo a mano? | Parser de un correo ficticio, transacción validada, salida CSV, prueba duplicados | Python stdlib, Ollama, OpenCode | Descubrimiento, MVP, validación | Diagnóstico de tareas repetitivas |
+| **N2** | ¿Cómo soportar distintos formatos/bancos sin romper lo anterior? | Extractores independientes, errores a revisión, pruebas de regresión | Python, unittest | Estrategia, normalización, extensibilidad | Automatizar procesos heterogéneos |
+| **N3** | ¿Cómo conectamos Gmail con seguridad? | Adaptador Gmail OAuth autorizado, mínimo alcance, salida a repositorio | Gmail API, Python | Permisos y privacidad | Automatización responsable |
+| **N4** | ¿Cuadran correo y cartola bancaria? | SQLite, importación CSV de cartola, diferencias auditables | Python, SQLite, CSV | Idempotencia, conciliación | Auditoría ligera y conciliación |
+| **N5** | ¿Puede ayudarnos IA local a revisar movimientos? | Reglas deterministas y un modelo local como sugeridor, siempre con validación humana | Ollama, Python | Riesgos LLM, privacidad y evaluación | Análisis asistido |
+| **N6** | ¿Cómo convertir un script en herramienta confiable? | Notificaciones, métricas, scheduling, logs, empaquetado | Python, Telegram, Docker opcional | Operación y observabilidad | Pilotos para pymes |
 
-## Rutina Semanal Sin Perder Tiempo de Grabación
-- **Lunes a Viernes:** 5 clips extraídos de los 5 momentos recortables del directo (`Parte 1` a `Parte 5`).
-- **Sábado:** 1 video-respuesta a una pregunta repetida de los comentarios (*«¿Sirve con otro banco?»*).
-- **Domingo:** 1 antes/después corto + revisión de 15 minutos de estadísticas nativas (qué video trajo seguidores, qué pregunta se repitió y qué proceso quieren automatizar).
+## Referencia conceptual
+
+El repositorio [`gmail-transaction-extractor`](https://github.com/bodegafresh/gmail-transaction-extractor) ya propone extractores BCI/Edwards, entidad de transacción, repositorio y notificaciones. Este laboratorio será una **implementación nueva y simplificada**, con progresión pedagógica. Los ejemplos de la serie no aseguran soporte bancario general sin fixtures, consentimiento y pruebas suficientes.
+
+## Mapa de evolución del producto
+
+```text
+N1 Archivo .eml ficticio → parser → CSV
+          ↓
+N2 Múltiples formatos y reglas de revisión
+          ↓
+N3 Conector Gmail (OAuth, permisos mínimos)
+          ↓
+N4 SQLite + conciliación contra cartolas
+          ↓
+N5 Asistencia IA local para clasificación/explicaciones
+          ↓
+N6 Notificaciones + métricas + empaquetado + piloto
+```
+
+## Reglas audiovisuales transversales
+
+- Video largo: portada con nombre e identidad, bienvenida, descubrimiento, arquitectura, implementación y cierre.
+- Clips: comienzan en una pregunta o evidencia, **no** con la portada. Crear oportunidades de corte naturales sin forzar un resultado.
+- Clips independientes: explicar qué se ve y qué limitación tiene. Nunca prometer "al instante" una tarea por lotes.
+- Documentar intentos fallidos y soluciones. Si un capítulo no alcanza el objetivo, decir qué se validó y qué queda pendiente.
+- Evitar publicar correos reales, credenciales, cartolas, tokens, chats o claves en los videos y GitHub.

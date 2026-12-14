@@ -1,0 +1,4 @@
+.slidev-layout { background: #101827; color: #f4f7fb; text-align: center; display:flex; flex-direction:column; justify-content:center; align-items:center; }
+.slidev-layout h1 { font-size: 36px; line-height:1.15; max-width: 290px; margin: 0 auto 18px; }
+.slidev-layout p { font-size: 23px; max-width: 290px; margin: 8px auto; line-height:1.25; }
+.slidev-layout strong { color:#6ee7b7; }

@@ -1,0 +1,3 @@
+# Prompt 04 — Revisor estricto antes del cierre
+
+Audita únicamente el workspace de esta sesión. No modifiques nada al comenzar. Revisa exactitud de montos CLP, fechas inválidas, saltos de línea, campos ausentes, correos HTML, duplicados y colisión de identificadores, escritura incremental CSV, exposición de información sensible, inyección de fórmulas CSV y determinismo. Clasifica cada hallazgo en crítico/importante/mejora. Proponme una prueba que falle para demostrar el problema y corrección mínima. Prioriza datos confiables por encima de la apariencia de demo. Ejecutaremos los tests en vivo tras aprobar cambios. Entrega finalmente qué cumple y qué NO cumple el MVP.
